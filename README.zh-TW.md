@@ -26,7 +26,7 @@
 ### 安裝
 
 ```bash
-pip install git+https://github.com/asgard-ai-platform/mcp-tdx-tourism.git
+pip install mcp-tdx-tourism
 ```
 
 或 clone 後在本機安裝：
@@ -74,7 +74,7 @@ claude mcp add --transport stdio tdx-tourism -e TDX_CLIENT_ID=your_client_id -e 
   "mcpServers": {
     "tdx-tourism": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tdx-tourism.git", "mcp-tdx-tourism"],
+      "args": ["mcp-tdx-tourism"],
       "env": {
         "TDX_CLIENT_ID": "your_client_id",
         "TDX_CLIENT_SECRET": "your_client_secret"
