@@ -23,13 +23,13 @@
 
 ## 快速開始
 
-### 從 PyPI 安裝
+### 安裝
 
 ```bash
-pip install mcp-tdx-tourism
+pip install git+https://github.com/asgard-ai-platform/mcp-tdx-tourism.git
 ```
 
-### 或 clone 後本地安裝
+或 clone 後在本機安裝：
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-tdx-tourism.git
@@ -46,7 +46,7 @@ uv pip install -e .
 
 ```bash
 cp .env.example .env
-# 編輯 .env：
+# Edit .env:
 # TDX_CLIENT_ID=your_client_id
 # TDX_CLIENT_SECRET=your_client_secret
 ```
@@ -57,15 +57,24 @@ cp .env.example .env
 python mcp_server.py
 ```
 
-### Claude Code / Claude Desktop 整合
+### 搭配 Claude Code 使用
+
+安裝後，以入口指令 `mcp-tdx-tourism` 註冊 server：
+
+```bash
+claude mcp add --transport stdio tdx-tourism -e TDX_CLIENT_ID=your_client_id -e TDX_CLIENT_SECRET=your_client_secret -- mcp-tdx-tourism
+```
+
+### 搭配 Claude Desktop 使用
+
+加入 `claude_desktop_config.json`：
 
 ```json
 {
   "mcpServers": {
     "tdx-tourism": {
-      "command": "python",
-      "args": ["mcp_server.py"],
-      "cwd": "/path/to/mcp-tdx-tourism",
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tdx-tourism.git", "mcp-tdx-tourism"],
       "env": {
         "TDX_CLIENT_ID": "your_client_id",
         "TDX_CLIENT_SECRET": "your_client_secret"
@@ -75,11 +84,41 @@ python mcp_server.py
 }
 ```
 
-## 工具列表
+## 工具（25）
 
 本 server 提供 **25 個工具**，涵蓋 觀光（景點/餐廳/旅館/活動） 範疇。
 
 啟動 server 後可透過 MCP 的 `tools/list` 方法列舉，或參考 [`mcp_server.py`](mcp_server.py) 中匯入的模組。
+
+### Tourism (25)
+
+| 工具 | 說明 |
+|------|-------------|
+| `get_scenic_spot` | 取得觀光景點資料。 |
+| `get_restaurant` | 取得觀光餐飲資料。 |
+| `get_hotel` | 取得觀光旅館資料。 |
+| `get_activity` | 取得觀光活動資料。 |
+| `get_taiwan_trip_route` | 取得台灣好行路線資料。 |
+| `get_taiwan_trip_stop_of_route` | 取得台灣好行路線站序。 |
+| `get_taiwan_trip_schedule` | 取得台灣好行班表。 |
+| `get_taiwan_trip_shape` | 取得台灣好行路線線型。 |
+| `get_taiwan_trip_daily_timetable` | 取得台灣好行每日時刻表。 |
+| `get_taiwan_trip_estimated_time` | 取得台灣好行預估到站時間。 |
+| `get_taiwan_trip_realtime_by_frequency` | 取得台灣好行即時動態(A1定時)。 |
+| `get_taiwan_trip_realtime_near_stop` | 取得台灣好行即時動態(A2定點)。 |
+| `get_taiwan_trip_route_fare` | 取得台灣好行票價。 |
+| `get_taiwan_trip_first_last` | 取得台灣好行首末班車資訊。 |
+| `get_taiwan_trip_news` | 取得台灣好行最新消息。 |
+| `get_taiwan_trip_s2s_travel_time` | 取得台灣好行站間旅行時間。 |
+| `get_tourism_attraction` | 取得觀光資料庫景點。可查單一景點、關聯資料或服務時間。 |
+| `get_tourism_attraction_fee` | 取得觀光景點門票費用。 |
+| `get_tourism_cycling_route` | 取得觀光自行車道或設施資料。 |
+| `get_tourism_event` | 取得觀光資料庫活動。 |
+| `get_tourism_db_hotel` | 取得觀光資料庫旅館。 |
+| `get_tourism_db_restaurant` | 取得觀光資料庫餐廳。可含服務時間。 |
+| `get_tourism_nearby` | 取得觀光資料庫附近資源。 |
+| `get_tourism_service_site` | 取得旅遊服務據點。 |
+| `get_tourism_trail` | 取得觀光步道資料。可含設施。 |
 
 ## 測試
 
