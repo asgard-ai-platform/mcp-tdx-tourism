@@ -81,9 +81,8 @@ Add to your `claude_desktop_config.json`:
 {
   "mcpServers": {
     "tdx-tourism": {
-      "command": "python",
-      "args": ["mcp_server.py"],
-      "cwd": "/path/to/mcp-tdx-tourism",
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/asgard-ai-platform/mcp-tdx-tourism.git", "mcp-tdx-tourism"],
       "env": {
         "TDX_CLIENT_ID": "your_client_id",
         "TDX_CLIENT_SECRET": "your_client_secret"
